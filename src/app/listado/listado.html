@@ -1,0 +1,27 @@
+<h3>Lista de productos registrados</h3>
+
+<table *ngIf="hayProductos" class="tabla-productos">
+  <thead>
+    <tr>
+      <th>Código</th>
+      <th>Nombre</th>
+      <th>Stock</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of productos; let i = index">
+      <td>{{ p.codigo }}</td>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.stock }}</td>
+      <td class="acciones">
+        <button class="btn editar" (click)="editarProducto(i)">Editar</button>
+        <button class="btn eliminar" (click)="eliminarProducto(i)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="!hayProductos">
+  No hay productos registrados.
+</p>
