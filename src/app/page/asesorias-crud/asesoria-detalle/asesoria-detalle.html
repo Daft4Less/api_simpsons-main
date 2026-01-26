@@ -1,0 +1,64 @@
+<div class="asesoria-detalle-container">
+  <h2>{{ isEditMode ? 'Editar Asesoría' : 'Nueva Asesoría' }}</h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success" role="alert">
+    {{ successMessage }}
+  </div>
+
+  <form [formGroup]="asesoriaForm" (ngSubmit)="guardarAsesoria()">
+    
+    <div class="mb-3">
+      <label for="id" class="form-label">ID de la Asesoría</label>
+      <input type="text" class="form-control" id="id" formControlName="id">
+      <div *ngIf="asesoriaForm.get('id')?.invalid && asesoriaForm.get('id')?.touched" class="text-danger">
+        El ID es requerido.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="fecha" class="form-label">Fecha</label>
+      <input type="date" class="form-control" id="fecha" formControlName="fecha">
+      <div *ngIf="asesoriaForm.get('fecha')?.invalid && asesoriaForm.get('fecha')?.touched" class="text-danger">
+        La fecha es requerida.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="estado" class="form-label">Estado</label>
+      <input type="text" class="form-control" id="estado" formControlName="estado">
+       <div *ngIf="asesoriaForm.get('estado')?.invalid && asesoriaForm.get('estado')?.touched" class="text-danger">
+        El estado es requerido.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="comentario" class="form-label">Comentario</label>
+      <textarea class="form-control" id="comentario" formControlName="comentario"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="programadorId" class="form-label">ID del Programador</label>
+      <input type="text" class="form-control" id="programadorId" formControlName="programadorId">
+      <div *ngIf="asesoriaForm.get('programadorId')?.invalid && asesoriaForm.get('programadorId')?.touched" class="text-danger">
+        El ID del programador es requerido.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="solicitanteId" class="form-label">ID del Solicitante</label>
+      <input type="text" class="form-control" id="solicitanteId" formControlName="solicitanteId">
+      <div *ngIf="asesoriaForm.get('solicitanteId')?.invalid && asesoriaForm.get('solicitanteId')?.touched" class="text-danger">
+        El ID del solicitante es requerido.
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button type="submit" class="btn btn-primary me-2" [disabled]="asesoriaForm.invalid">Guardar</button>
+      <button type="button" class="btn btn-secondary" (click)="volver()">Volver al Listado</button>
+    </div>
+  </form>
+</div>

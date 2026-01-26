@@ -1,0 +1,61 @@
+<div class="persona-detalle-container">
+  <h2>{{ isEditMode ? 'Editar Persona' : 'Nueva Persona' }}</h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success" role="alert">
+    {{ successMessage }}
+  </div>
+
+  <form [formGroup]="personaForm" (ngSubmit)="guardarPersona()">
+    <div class="mb-3">
+      <label for="cedula" class="form-label">Cédula</label>
+      <input
+        type="text"
+        class="form-control"
+        id="cedula"
+        formControlName="cedula"
+        placeholder="Ingrese la cédula (10 dígitos)"
+      >
+      <div *ngIf="personaForm.get('cedula')?.invalid && personaForm.get('cedula')?.touched" class="text-danger">
+        <div *ngIf="personaForm.get('cedula')?.errors?.['required']">La cédula es requerida.</div>
+        <div *ngIf="personaForm.get('cedula')?.errors?.['pattern']">La cédula debe tener 10 dígitos numéricos.</div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre</label>
+      <input
+        type="text"
+        class="form-control"
+        id="nombre"
+        formControlName="nombre"
+        placeholder="Ingrese el nombre completo"
+      >
+      <div *ngIf="personaForm.get('nombre')?.invalid && personaForm.get('nombre')?.touched" class="text-danger">
+        <div *ngIf="personaForm.get('nombre')?.errors?.['required']">El nombre es requerido.</div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="direccion" class="form-label">Dirección</label>
+      <input
+        type="text"
+        class="form-control"
+        id="direccion"
+        formControlName="direccion"
+        placeholder="Ingrese la dirección"
+      >
+      <div *ngIf="personaForm.get('direccion')?.invalid && personaForm.get('direccion')?.touched" class="text-danger">
+        <div *ngIf="personaForm.get('direccion')?.errors?.['required']">La dirección es requerida.</div>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button type="submit" class="btn btn-primary me-2" [disabled]="personaForm.invalid">Guardar</button>
+      <button type="button" class="btn btn-secondary" (click)="volver()">Volver al Listado</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,39 @@
+<div class="usuarios-container">
+  <h2>Listado de Usuarios</h2>
+
+  <button (click)="nuevoUsuario()" class="btn btn-primary mb-3">Nuevo Usuario</button>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="usuarios.length === 0 && !errorMessage" class="alert alert-info" role="alert">
+    No hay usuarios registrados.
+  </div>
+
+  <table *ngIf="usuarios.length > 0" class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>UID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <th>Especialidad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let usuario of usuarios">
+        <td>{{ usuario.uid }}</td>
+        <td>{{ usuario.displayName }}</td>
+        <td>{{ usuario.email }}</td>
+        <td>{{ usuario.role }}</td>
+        <td>{{ usuario.especialidad || 'N/A' }}</td>
+        <td>
+          <button (click)="editarUsuario(usuario.uid)" class="btn btn-sm btn-info me-2">Editar</button>
+          <button (click)="eliminarUsuario(usuario.uid)" class="btn btn-sm btn-danger">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

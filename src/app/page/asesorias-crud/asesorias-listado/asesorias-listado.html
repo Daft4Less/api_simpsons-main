@@ -1,0 +1,39 @@
+<div class="asesorias-container">
+  <h2>Listado de Asesorías</h2>
+
+  <button (click)="nuevaAsesoria()" class="btn btn-primary mb-3">Nueva Asesoría</button>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="asesorias.length === 0 && !errorMessage" class="alert alert-info" role="alert">
+    No hay asesorías registradas.
+  </div>
+
+  <table *ngIf="asesorias.length > 0" class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Estado</th>
+        <th>Fecha</th>
+        <th>Programador</th>
+        <th>Solicitante</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let asesoria of asesorias">
+        <td>{{ asesoria.id }}</td>
+        <td>{{ asesoria.estado }}</td>
+        <td>{{ asesoria.fecha }}</td>
+        <td>{{ asesoria.programador?.id || 'N/A' }}</td>
+        <td>{{ asesoria.solicitante?.id || 'N/A' }}</td>
+        <td>
+          <button (click)="editarAsesoria(asesoria.id)" class="btn btn-sm btn-info me-2">Editar</button>
+          <button (click)="eliminarAsesoria(asesoria.id)" class="btn btn-sm btn-danger">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

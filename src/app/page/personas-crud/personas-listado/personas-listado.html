@@ -1,0 +1,35 @@
+<div class="personas-container">
+  <h2>Listado de Personas</h2>
+
+  <button (click)="nuevaPersona()" class="btn btn-primary mb-3">Nueva Persona</button>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="personas.length === 0 && !errorMessage" class="alert alert-info" role="alert">
+    No hay personas registradas.
+  </div>
+
+  <table *ngIf="personas.length > 0" class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Cédula</th>
+        <th>Nombre</th>
+        <th>Dirección</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let persona of personas">
+        <td>{{ persona.cedula }}</td>
+        <td>{{ persona.nombre }}</td>
+        <td>{{ persona.direccion }}</td>
+        <td>
+          <button (click)="editarPersona(persona.cedula)" class="btn btn-sm btn-info me-2">Editar</button>
+          <button (click)="eliminarPersona(persona.cedula)" class="btn btn-sm btn-danger">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

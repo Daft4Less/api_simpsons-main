@@ -1,0 +1,85 @@
+/* app.scss */
+
+/* Estilos Generales */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4; /* Fondo claro */
+  color: #333;
+}
+
+/* Header */
+header {
+  background-color: #2c3e50; /* Azul oscuro */
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.titulo {
+  font-size: 1.8em;
+  font-weight: bold;
+  margin-right: 20px; /* Espacio entre el título y la navegación */
+}
+
+/* Navegación */
+.navegacion ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex; /* Elementos de navegación en línea */
+  flex-wrap: wrap;
+  justify-content: center; /* Centra los elementos de navegación */
+}
+
+.navegacion li {
+  margin: 0 15px; /* Espacio entre los elementos del menú */
+}
+
+.navegacion a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+}
+
+.navegacion a:hover {
+  color: #1abc9c; /* Verde turquesa al pasar el ratón */
+}
+
+/* Contenido principal */
+main {
+  padding: 25px;
+  max-width: 1200px; /* Ancho máximo para el contenido */
+  margin: 20px auto; /* Centrar el contenido y dar espacio */
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .titulo {
+    margin-bottom: 15px;
+    margin-right: 0;
+  }
+
+  .navegacion ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .navegacion li {
+    margin: 10px 0;
+  }
+}

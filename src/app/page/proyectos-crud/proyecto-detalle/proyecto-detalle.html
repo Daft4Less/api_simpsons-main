@@ -1,0 +1,76 @@
+<div class="proyecto-detalle-container">
+  <h2>{{ isEditMode ? 'Editar Proyecto' : 'Nuevo Proyecto' }}</h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success" role="alert">
+    {{ successMessage }}
+  </div>
+
+  <form [formGroup]="proyectoForm" (ngSubmit)="guardarProyecto()">
+    
+    <div class="mb-3">
+      <label for="id" class="form-label">ID del Proyecto</label>
+      <input type="text" class="form-control" id="id" formControlName="id">
+      <div *ngIf="proyectoForm.get('id')?.invalid && proyectoForm.get('id')?.touched" class="text-danger">
+        El ID es requerido.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="name" class="form-label">Nombre del Proyecto</label>
+      <input type="text" class="form-control" id="name" formControlName="name">
+      <div *ngIf="proyectoForm.get('name')?.invalid && proyectoForm.get('name')?.touched" class="text-danger">
+        El nombre es requerido.
+      </div>
+    </div>
+    
+    <div class="mb-3">
+      <label for="description" class="form-label">Descripción</label>
+      <textarea class="form-control" id="description" formControlName="description"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="section" class="form-label">Sección</label>
+      <input type="text" class="form-control" id="section" formControlName="section">
+      <div *ngIf="proyectoForm.get('section')?.invalid && proyectoForm.get('section')?.touched" class="text-danger">
+        La sección es requerida.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="participationType" class="form-label">Tipo de Participación</label>
+      <input type="text" class="form-control" id="participationType" formControlName="participationType">
+    </div>
+
+    <div class="mb-3">
+      <label for="repositoryLink" class="form-label">Enlace al Repositorio</label>
+      <input type="url" class="form-control" id="repositoryLink" formControlName="repositoryLink">
+    </div>
+
+    <div class="mb-3">
+      <label for="deploymentLink" class="form-label">Enlace al Despliegue</label>
+      <input type="url" class="form-control" id="deploymentLink" formControlName="deploymentLink">
+    </div>
+
+    <div class="mb-3">
+      <label for="technologies" class="form-label">Tecnologías (separadas por comas)</label>
+      <input type="text" class="form-control" id="technologies" formControlName="technologies">
+    </div>
+
+    <div class="mb-3">
+      <label for="usuarioId" class="form-label">ID del Usuario Asociado</label>
+      <input type="text" class="form-control" id="usuarioId" formControlName="usuarioId">
+      <div *ngIf="proyectoForm.get('usuarioId')?.invalid && proyectoForm.get('usuarioId')?.touched" class="text-danger">
+        El ID del usuario es requerido.
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button type="submit" class="btn btn-primary me-2" [disabled]="proyectoForm.invalid">Guardar</button>
+      <button type="button" class="btn btn-secondary" (click)="volver()">Volver al Listado</button>
+    </div>
+  </form>
+</div>
